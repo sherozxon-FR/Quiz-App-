@@ -4,7 +4,7 @@ import { useFetch } from '../hooks/useFetch'
 
 function MenuLinks() {
 
-    const { data: quizzes, isPending, error } = useFetch('http://localhost:3000/quizzes')
+    const { data: quizzes, isPending, error } = useFetch('https://json-api.uz/api/project/frontend-quizzes/quizzes')
 
 
 
@@ -15,7 +15,7 @@ function MenuLinks() {
             {error && <p> {error}</p>}
 
             <div className='menu-list'>
-                {quizzes && quizzes.map((item) => {
+                {quizzes && quizzes.data.map((item) => {
                     return <Link to={`/quiz/${item.title}`} key={item.title} className='menu-item  header-logo'>
                         <figure style={{ backgroundColor: item.color }}>
                             <img src={item.icon} alt={item.title} />
